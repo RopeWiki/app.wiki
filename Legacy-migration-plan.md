@@ -9,12 +9,12 @@ Since initial site creation in 2014, RopeWiki has been running on two VMs with s
 
 ## Transition
 
-1. Stop the current site's webserver
-1. Manually trigger creation of database backup for the day
+1. Stop the current site's webserver with `service nginx stop`
+1. Manually trigger creation of database backup for the day with `~/backup_mysql.sh`
 1. Dav to update the DNS to point all core ropewiki.com domain names to monolith
 1. Follow full [deployment instructions](https://github.com/RopeWiki/app/blob/backups/README.md#transfer-site-data) on monolith starting at "Transfer site data" using SITE_NAME=prod
     1. At this point, public access will be restored
-1. Update URL of Luca's server from https://dev.ropewiki.com/luca to https://ropewiki.com/luca
+1. Update URL of Luca's server to https://ropewiki.com/luca [here](https://github.com/RopeWiki/commonjs/blob/16684610e055faf569ccd5d42a5b762109f0e7d8/commonjs/lib/constants.js#L34)
 1. Dav to change off-site backups to target new site architecture (ports 22001 + 22002 with different folder structures)
 
 ## Test

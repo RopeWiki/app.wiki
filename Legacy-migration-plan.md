@@ -10,6 +10,7 @@ Since initial site creation in 2014, RopeWiki has been running on two VMs with s
 ## Transition
 
 1. Stop the current site's webserver
+1. Manually trigger creation of database backup for the day
 1. Dav to update the DNS to point all core ropewiki.com domain names to monolith
 1. Follow full [deployment instructions](https://github.com/RopeWiki/app/blob/backups/README.md#transfer-site-data) on monolith starting at "Transfer site data" using SITE_NAME=prod
     1. At this point, public access will be restored

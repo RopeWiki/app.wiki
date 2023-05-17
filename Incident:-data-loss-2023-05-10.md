@@ -32,3 +32,7 @@ To resolve the specific issues identified in this incident, Ben plans to:
 1. Fix cron job installation in database container
 1. Fix `redeploy db` command to not remove named volume
     1. Possibly consider using a mount to the VM file system directly, though this will move us away from the eventual goal of using a deployment manager like Kubernetes
+
+## Second loss 2023-05-12
+
+On May 12, the database container in the production site was not accepting SSH connection requests at the externally-exposed port of 22001.  Upon investigation, the container would not accept SSH connections directly from the VM itself either.  Furthermore, attempting to run an interactive shell in the container to diagnose further, the command `docker container exec -it prod_ropewiki_db_1 /bin/bash` failed as well.  Ben removed the container and then restarted the site to create a new container, but this erased the database information for unknown reasons (expected behavior was that the named Docker volume would retain the persistent information through a container refresh).  Ben deleted and re-created the database component from scratch and used a site backup from May 11 by Coops.

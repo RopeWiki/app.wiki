@@ -1,6 +1,6 @@
 There were repeated problems with the database since moving it to the dockerized setup.
 
-Spoiler: the `mysql.user` table was corrupt.
+_Spoiler: the `mysql.user` table was corrupt._
 
 The incidents which results in data lose are [outlined here](https://github.com/RopeWiki/app/wiki/Incident:-data-loss-2023-05-10). Each time a backup restore was needed to resolve the issue, and became the defacto response.
 

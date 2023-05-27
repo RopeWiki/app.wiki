@@ -1,3 +1,5 @@
+_Update: the root cause an resolution can be [found here](https://github.com/RopeWiki/app/wiki/Resolving-the-repeated-post-migration-database-problem)._
+
 This page documents the data loss incident of 2023-05-10 and investigation.
 
 ## Events

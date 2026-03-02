@@ -43,6 +43,11 @@ KML files are used to store track data because of the extra metadata they can pr
 
 The conversion feature used to be hosted on the Luca server, but now is a php script run by the webserver itself.
 
+## Why are Maps only for logged-in users?
+A change to the Google Maps API pricing took the monthly bill from ~$5 to ~$200.
+That was even with static maps being used (a mouse click being required to load the dynamic maps).
+One driver of usage was the increase in AI scraper mimicking human behavior.
+
 ## The connection between Maps & Tables
 _aka - why a broken map breaks tables._
 
@@ -79,4 +84,4 @@ Despite now operating our own map code, the mediawiki `Maps` extension is still 
 
 It provides some very useful data types (e.g. being able to convert between coordinate systems transparently) that are now used deep inside some code (e.g. waterflow). https://ropewiki.com/Special:Types/Geographic_coordinates
 
-The extension does provide the ability to return SMW query results directly on a leaflet map. However using this makes use ultra tied into the extension's map presentation logic.
+The extension does provide the ability to return SMW query results directly on a leaflet map. However using this makes us ultra tied into the extension's map presentation logic - something we weren't ready to do when hastily moving off Google maps.

@@ -1,1 +1,1 @@
-Use the sidebar to find pages -->
+**Use the Pages box to navigate -->**

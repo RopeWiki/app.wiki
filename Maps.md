@@ -14,7 +14,7 @@ There's generally two types of map page:
 
 All canyon metadata is wiki-native (stored in page properties), while geographic detail (paths/waypoints) lives in uploaded KML files.
 
-The backend code communicates a number of map related information via the use of the hidden elements in the DOM, which javascript then reads. This are normally placed by Mediawiki Template, e.g. [Template:KMLMapDisplay](https://ropewiki.attack-kitten.com/Template:KMLMapDisplay/edit).
+The backend code communicates a number of map related information via the use of the hidden elements in the DOM, which javascript then reads. This are normally placed by a complex hierarchy of Mediawiki Templates, e.g. [Template:KMLMapDisplay](https://ropewiki.attack-kitten.com/Template:KMLMapDisplay/edit).
 
   - `#kmlmarker`: Canyon location (main marker with green star icon)
   - `#kmlmarkershuttle`: Shuttle parking location (S icon)
@@ -77,3 +77,8 @@ When we gated maps to only logged-in users it also caused tables to break (e.g. 
 
 
 ## Mediawiki `Maps` Extension
+Despite now operating our own map code, the mediawiki `Maps` extension is still installed.
+
+It provides some very useful data types (e.g. being able to convert between coordinate systems transparently) that are now used deep inside some code (e.g. waterflow).
+
+The extension does provide the ability to return SMW query results directly on a leaflet map. However using this makes use ultra tied into the extension's map presentation logic.

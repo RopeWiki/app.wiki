@@ -79,6 +79,6 @@ When we gated maps to only logged-in users it also caused tables to break (e.g. 
 ## Mediawiki `Maps` Extension
 Despite now operating our own map code, the mediawiki `Maps` extension is still installed.
 
-It provides some very useful data types (e.g. being able to convert between coordinate systems transparently) that are now used deep inside some code (e.g. waterflow).
+It provides some very useful data types (e.g. being able to convert between coordinate systems transparently) that are now used deep inside some code (e.g. waterflow). https://ropewiki.com/Special:Types/Geographic_coordinates
 
 The extension does provide the ability to return SMW query results directly on a leaflet map. However using this makes use ultra tied into the extension's map presentation logic.

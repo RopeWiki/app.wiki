@@ -1,1 +1,1 @@
-Welcome to the app wiki!
+Use the sidebar to find pages -->

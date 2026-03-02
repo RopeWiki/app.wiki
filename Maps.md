@@ -74,3 +74,6 @@ When we gated maps to only logged-in users it also caused tables to break (e.g. 
   To fix it: Would need to refactor so findAndAddDataToMap() and the API fetch logic run independently of map creation, allowing tables to populate even
   when the map is disabled
 ```
+
+
+## Mediawiki `Maps` Extension

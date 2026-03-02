@@ -1,6 +1,4 @@
-# Maps
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/1c39cf60-1884-48d3-a736-4b7ddcdff42e" />
-
 
 ## How a page loads a map
 

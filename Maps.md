@@ -4,7 +4,7 @@
 
 Maps are almost entirely driving by javascript, which is stored in `MediaWiki:Common.js` and built from https://github.com/RopeWiki/commonjs/tree/master/commonjs/lib/map
 
-Any page requiring a ma[ needs to place a `<div id="mapbox">` element in the DOM.
+Any page requiring a map needs to place a `<div id="mapbox">` element in the DOM.
 
 There's generally two types of map page:
   1. Canyon Pages: Single canyon with marker + KML tracks

@@ -77,11 +77,13 @@ It's helpful to create a small password script (e.g. `~/rw_passwords.sh`) to sav
 
 ```bash
 #!/bin/bash
-# These two can be custom when creating a new database, but must be set to the production values after a database restore.
+# These two can be custom when creating a new database, but must
+# be set to the production values after a database restore.
 export WG_DB_PASSWORD=<The password for the `ropewiki` DB user>
 export RW_ROOT_DB_PASSWORD=<The password for the `root` DB user>
 
-# These two need to be defined, but in a developer deployment use fake values to stop users receiving notifications.
+# These two need to be defined, but in a developer deployment use
+# fake values to stop users receiving notifications.
 export RW_SMTP_USERNAME=<The username for logging into the smtp relay>
 export RW_SMTP_PASSWORD=<The password for logging into the smtp relay>
 ```

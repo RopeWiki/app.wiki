@@ -3,29 +3,37 @@
 The flowing instructions assume an Ubuntu based server, virtual machine, or WSL instance.
 
 ### Optional: firewall the system
-As root (e.g. `sudo -s`):
+If the server is directly facing the internet, as root (e.g. `sudo -s`) run:
 
 ```bash
 ufw default deny incoming  # Block everything incoming
 ufw default allow outgoing  # Allow everything outgoing
 ufw allow OpenSSH  # Allow SSH to host machine
-ufw allow 80/tcp && ufw allow 443/tcp  # Allow web server requests
+ufw allow 80/tcp  # Allow http
+ufw allow 443/tcp  # Allow https
 ufw allow 22001/tcp  # Allow SSH directly to backup containers
-ufw allow 8080/tcp  # Optionally, allow debugging
+ufw allow 8080/tcp  # Optionally, direct debugging of webserver
 ufw enable  # Enable firewall
 ```
 
-### Install necessary tools
+### Prerequisites tools
 
-1. Update packages (`sudo apt-get update`)
-1. [Install docker](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository)
-    1. Fix [this issue](https://github.com/docker/compose/issues/6931)
-       with `sudo apt update && apt install rng-tools` (note: this may no longer be necessary with docker compose v2)
-    1. Verify installation with `docker compose version`; result should be 2.x.x
-1. Install git (`sudo apt-get install git`)
-1. Clone this repository into an appropriate folder (perhaps `/rw`)
+``` bash
+# Basic tools
+apt-get install python3 git
+```
+Then follow the appropriate instructions for installing docker, e.g. [for Ubuntu](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
+
+Then clone this repo to somewhere convenient (e.g. ./rw)
+
+```bash
+git clone https://github.com/RopeWiki/app.git ./rw
+```
 
 ### Define site to be deployed
+
+For each deployment of ropewiki, there are number of settings which are defined in a `site_config` file. This are specific to the site, but importantly do not include secrets (passwords, keys, etc).
+
 
 1. Ensure that there is a .json file in [site_configs](site_configs) corresponding to the site to be deployed
 1. Create a new .json file, modeled after [dev.json](site_configs/dev.json), if necessary

@@ -37,7 +37,7 @@ git clone https://github.com/RopeWiki/app.git ./rw/app
 
 For each deployment of ropewiki there are number of settings which are defined in a `site_config` file. These are specific to the site (e.g. domain name, directory locations, etc) but importantly do not include secrets (e.g. passwords, keys, etc).
 
-The name of the file will be used as part of the naming scheme of the containers, e.g. `dev` will become `dev-ropewiki_webserver-1`.
+The name of the file will be used as part of the naming scheme of the containers, e.g. `dev` will become `dev-ropewiki_webserver-1`, and provided as an identifier to the `deploy_tool.py` command
 
 A standard location to keep all the external ropewiki data is helpful (logs, images, etc), for instanced `./rw/mount`. _We will be the assumed path for the rest of the instructions._
 

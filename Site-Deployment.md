@@ -20,7 +20,7 @@ ufw enable  # Enable firewall
 
 ``` bash
 # Basic tools
-apt-get install python3 git
+apt-get install python3 git rsync zstd
 ```
 Then follow the appropriate instructions for installing docker, e.g. [for Ubuntu](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
 
@@ -37,25 +37,47 @@ For each deployment of ropewiki there are number of settings which are defined i
 
 The name of the file will be used as part of the naming scheme of the containers, e.g. `dev` will become `dev-ropewiki_webserver-1`.
 
-A standard location to keep all the external ropewiki data is helpful (logs, images, etc), for instanced `./rw/mount`.
+A standard location to keep all the external ropewiki data is helpful (logs, images, etc), for instanced `./rw/mount`. _We will be the assumed path for the rest of the instructions._
 
 Copy an existing config, e.g. [dev.json](site_configs/dev.json) and modify it to suit your needs.
 
 
 ### Transfer site data
 
-To restore the production site, you will require access to the backup `https://github.com/RopeWiki/app/wiki/Backups`.
+To restore the production site, you will require access to the backups, [documented here](https://github.com/RopeWiki/app/wiki/Backups).
 
-1. Get latest SQL backup
-    1. If transferring from an old server, run `python3 deploy_tool.py <SITE_NAME> get_sql_backup_legacy`
-1. Get `images` folder
-    1. If transferring from an old server, run `python3 deploy_tool.py <SITE_NAME> get_images_legacy`
-1. Create a shortcut to declare passwords: create `~/rw_passwords.sh` (or another location) with content like:
-```shell
+#### Database restore
+The database can be automatically restored from a compressed `.sql` file.
+
+```bash
+# Figure out which is the newest backup.
+FILE=$(ssh backupreader@app.ropewiki.com -p 22001 ls backups | grep all-backup | sort | tail -n 1)
+
+# Copy it locally
+rsync -avz -e "ssh -p 22001" backupreader@app.ropewiki.com:backups/$FILE ./rw/mount/sql_backup_folder
+```
+
+#### Images restore
+```bash
+# Copy all images across (Note: this is over 70GB!).
+rsync -avz -e "ssh -p 22001" backupreader@app.ropewiki.com:images/* ./rw/mount/images/
+```
+
+Note: there is a large 3GB file used to reserve disk space you can ignore/delete (`BALLAST_DELETE_IF_OUT_OF_SPACE`).
+
+
+### Mandatory Secrets
+There are four environment values which need to be set for the ropewiki deployment system to work.
+
+It's helpful to create a small password script (e.g. `~/rw_passwords.sh`) to save them. They should not be checked into the repo.
+
+```bash
 #!/bin/bash
-# These are the mandatory environment variables needed to start a copy of the site
+# These two can be custom when creating a new database, but must be set to the production values after a database restore.
 export WG_DB_PASSWORD=<The password for the `ropewiki` DB user>
 export RW_ROOT_DB_PASSWORD=<The password for the `root` DB user>
+
+# These two need to be defined, but in a developer deployment use fake values to stop users receiving notifications.
 export RW_SMTP_USERNAME=<The username for logging into the smtp relay>
 export RW_SMTP_PASSWORD=<The password for logging into the smtp relay>
 ```

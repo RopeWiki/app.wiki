@@ -37,11 +37,18 @@ git clone https://github.com/RopeWiki/app.git ./rw/app
 
 For each deployment of ropewiki there are number of settings which are defined in a `site_config` file. These are specific to the site (e.g. domain name, directory locations, etc) but importantly do not include secrets (e.g. passwords, keys, etc).
 
-The name of the file will be used as part of the naming scheme of the containers, e.g. `dev` will become `dev-ropewiki_webserver-1`, and provided as an identifier to the `deploy_tool.py` command
+The name of the file will be used as part of the naming scheme of the containers, e.g. `dev` will become `dev-ropewiki_webserver-1`, and also provided as a parameter to the `deploy_tool.py` command
 
-A standard location to keep all the external ropewiki data is helpful (logs, images, etc), for instanced `./rw/mount`. _We will be the assumed path for the rest of the instructions._
+A standard location to keep all the external ropewiki data is helpful (logs, images, etc), for instance `./rw/mount`. _We will be the assumed path for the rest of the instructions. e.g.
 
-Copy an existing config, e.g. [dev.json](site_configs/dev.json) and modify it to suit your needs.
+```
+./rw/app
+./rw/mount/images
+./rw/mount/sqlbackup
+[...]
+```
+
+Copy or modify an existing config, e.g. [dev.json](site_configs/dev.json) and modify it to suit your needs.
 
 ---
 
@@ -100,7 +107,8 @@ The `deploy_tool.py` command is used for nearly all management of the ropewiki c
 # Ensure the required secret variables are defined:
 source ~/rw_passwords.sh
 
-# Build the docker containers (`dc` refers to`docker compose`):
+# Build the docker containers (fyi, `dc` refers to `docker compose`)
+# TODO: Talk about how ghcr.io images can now be used to avoid rebuilding locally
 ./deploy_tool.py $SITE_NAME dc build
 
 # Initialize the database configuration

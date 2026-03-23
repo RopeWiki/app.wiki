@@ -44,7 +44,6 @@ A standard location to keep all the external ropewiki data is helpful (logs, ima
 Copy an existing config, e.g. [dev.json](site_configs/dev.json) and modify it to suit your needs.
 
 ---
-***
 
 ### Transfer site data
 
@@ -69,6 +68,7 @@ rsync -avz -e "ssh -p 22001" backupreader@app.ropewiki.com:images/* ./rw/mount/i
 
 Note: there is a large 3GB file used to reserve disk space you can ignore/delete (`BALLAST_DELETE_IF_OUT_OF_SPACE`).
 
+---
 
 ### Mandatory Secrets
 There are four environment values which need to be set for the ropewiki deployment system to work.
@@ -86,7 +86,9 @@ export RW_SMTP_USERNAME=<The username for logging into the smtp relay>
 export RW_SMTP_PASSWORD=<The password for logging into the smtp relay>
 ```
 
-### Start the site
+---
+
+### Starting the site
 
 The `deploy_tool.py` command is used for nearly all management of the ropewiki containers. It provides environment variables management, ensuring secrets aren't stored persistently in our docker images.
 

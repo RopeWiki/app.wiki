@@ -1,6 +1,6 @@
 ## Site deployment
 
-The flowing instructions assume an Ubuntu based server, virtual machine, or WSL instance.
+The flowing instructions assume an Ubuntu based OS, running on either a server, virtual machine, or WSL instance.
 
 ### Optional: firewall the system
 If the server is directly facing the internet, as root (e.g. `sudo -s`) run:
@@ -22,6 +22,7 @@ ufw enable  # Enable firewall
 # Basic tools
 apt-get install python3 git rsync zstd
 ```
+
 Then follow the appropriate instructions for installing docker, e.g. [for Ubuntu](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
 
 Then clone this repo to somewhere convenient (e.g. ./rw/app)
@@ -82,17 +83,49 @@ export RW_SMTP_USERNAME=<The username for logging into the smtp relay>
 export RW_SMTP_PASSWORD=<The password for logging into the smtp relay>
 ```
 
-### Deploy site
+### Start the site
 
-1. Build the necessary images: `python3 deploy_tool.py <SITE_NAME> dc build`
-1. Make password variables accessible in the terminal: `source ~/rw_passwords.sh`
-1. Create an empty database using `python3 deploy_tool.py <SITE_NAME> create_db`
-1. Restore content into database using `python3 deploy_tool.py <SITE_NAME> restore_db`
-    1. Or, for a development deployment, create a minimal database using `python3 deploy_tool.py <SITE_NAME> restore_empty_db`
-1. Bring site up with `python3 deploy_tool.py <SITE_NAME> start_site`
-1. (Optional) Confirm that the webserver container is working, apart from the reverse proxy, by
-   visiting `http://<hostname>:8080`
-1. Confirm that the site is working via HTTP by visiting `http://<hostname>`
+The `deploy_tool.py` command is used for nearly all management of the ropewiki containers. It provides environment variables management, ensuring secrets aren't stored persistently in our docker images.
+
+```bash
+# $SITE_NAME is the name of your `site_configs` file.
+
+# Ensure the required secret variables are defined:
+source ~/rw_passwords.sh
+
+# Build the docker containers (`dc` refers to`docker compose`):
+./deploy_tool.py $SITE_NAME dc build
+
+# Initialize the database configuration
+./deploy_tool.py $SITE_NAME create_db
+
+# Restore the production database. (This will automatically find the
+# newest backup file in your `sql_backup_folder` folder.
+./deploy_tool.py $SITE_NAME restore_db
+
+# ALTERNATIVELY: restore an absolutely minimal mediawiki database. This is
+# useful for testing changes to the infrastructure which don't require site data.
+./deploy_tool.py $SITE_NAME restore_empty_db
+
+# Start all the containers
+./deploy_tool.py $SITE_NAME start_site
+```
+
+### Testing
+
+If everything has started successfully the site should be reachable via `http://$hostname/`.
+
+
+### TLS Support
+
+Production reliably deploys and renews TLS certifications using a weekly cron job:
+
+```
+docker compose -p prod exec ropewiki_reverse_proxy certbot --nginx --non-interactive -d ropewiki.com -d www.ropewiki.com -d tiles.ropewiki.com
+``
+
+However the generalized solution for generic development instances is broken (it doesn't automatically renewal, requires human input, and has inflexible subdomain support). The hold instructions are kept here for future improvement:
+
 1. Enable TLS with `python3 deploy_tool.py <SITE_NAME> enable_tls`
     1. Note that the certs should be persisted in `${proxy_config_folder}/letsencrypt`; select option 1 to reinstall the
        existing cert if prompted

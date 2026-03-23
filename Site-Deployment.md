@@ -42,7 +42,7 @@ The name of the file will be used as part of the naming scheme of the containers
 
 Copy or modify an existing config, e.g. [dev.json](site_configs/dev.json) and modify it to suit your needs.
 
-A standard location to keep all the external ropewiki data is helpful (logs, images, etc), for instance `./rw/mount`. _We will be assuming this path for the rest of the instructions. e.g.
+A standard location to keep all the external ropewiki data is helpful (logs, images, etc), for instance `./rw/mount`. _We will be assuming this path for the rest of the instructions._ e.g.
 
 ```
 ./rw/app
@@ -132,6 +132,16 @@ source ~/rw_passwords.sh
 
 If everything has started successfully the site should be reachable via `http://$hostname/`.
 
+If the containers are all running (`docker ps -a`) but something doesn't work with the shit, the first things to test eck are the protocol and hostname. They both form part of the initial redirect the webserver does.
+
+```bash
+# Requests without a page name should get redirected to "Main Page".
+$ curl -v http://localhost 2>&1 | grep -i location
+< location: http://localhost/Main_Page
+
+# Try requesting http://localhost/Main_Page directly and compare the results.
+```
+
 ***
 
 ### TLS Support
@@ -140,9 +150,9 @@ Production reliably deploys and renews TLS certifications using a weekly cron jo
 
 ```
 docker compose -p prod exec ropewiki_reverse_proxy certbot --nginx --non-interactive -d ropewiki.com -d www.ropewiki.com -d tiles.ropewiki.com
-``
+```
 
-However the generalized solution for generic development instances is broken (it doesn't automatically renewal, requires human input, and has inflexible subdomain support). The hold instructions are kept here for future improvement:
+However the method for generic development instances is broken (it doesn't automatically renewal, requires human input, and has inflexible subdomain support). The old instructions are kept here for future improvement:
 
 1. Enable TLS with `python3 deploy_tool.py <SITE_NAME> enable_tls`
     1. Note that the certs should be persisted in `${proxy_config_folder}/letsencrypt`; select option 1 to reinstall the

@@ -152,7 +152,7 @@ Production reliably deploys and renews TLS certifications using a weekly cron jo
 docker compose -p prod exec ropewiki_reverse_proxy certbot --nginx --non-interactive -d ropewiki.com -d www.ropewiki.com -d tiles.ropewiki.com
 ```
 
-However the method for generic development instances is broken (it doesn't automatically renewal, requires human input, and has inflexible subdomain support). The old instructions are kept here for future improvement:
+However the method for generic development instances is broken (it doesn't automatically renewal, requires human input, and has inflexible subdomain support). The old instructions are kept here for when future improvement happens:
 
 1. Enable TLS with `python3 deploy_tool.py <SITE_NAME> enable_tls`
     1. Note that the certs should be persisted in `${proxy_config_folder}/letsencrypt`; select option 1 to reinstall the

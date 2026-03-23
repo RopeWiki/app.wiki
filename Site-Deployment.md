@@ -15,6 +15,7 @@ ufw allow 22001/tcp  # Allow SSH directly to backup containers
 ufw allow 8080/tcp  # Optionally, direct debugging of webserver
 ufw enable  # Enable firewall
 ```
+---
 
 ### Install Prerequisites Tools
 
@@ -31,7 +32,7 @@ Then clone this repo to somewhere convenient (e.g. ./rw/app)
 mkdir ./rw
 git clone https://github.com/RopeWiki/app.git ./rw/app
 ```
-
+---
 ### Create a Site Config
 
 For each deployment of ropewiki there are number of settings which are defined in a `site_config` file. These are specific to the site (e.g. domain name, directory locations, etc) but importantly do not include secrets (e.g. passwords, keys, etc).
@@ -42,6 +43,8 @@ A standard location to keep all the external ropewiki data is helpful (logs, ima
 
 Copy an existing config, e.g. [dev.json](site_configs/dev.json) and modify it to suit your needs.
 
+---
+***
 
 ### Transfer site data
 
@@ -110,11 +113,13 @@ source ~/rw_passwords.sh
 # Start all the containers
 ./deploy_tool.py $SITE_NAME start_site
 ```
+***
 
 ### Testing
 
 If everything has started successfully the site should be reachable via `http://$hostname/`.
 
+***
 
 ### TLS Support
 

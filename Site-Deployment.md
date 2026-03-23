@@ -1,6 +1,6 @@
-## Site deployment
+The following instructions assume an Ubuntu based OS, running on either a server, virtual machine, or WSL instance.
 
-The flowing instructions assume an Ubuntu based OS, running on either a server, virtual machine, or WSL instance.
+The starting point is a vanilla Ubuntu environment, and the end goal is a locally running copy of ropewiki.
 
 ### Optional: firewall the system
 If the server is directly facing the internet, as root (e.g. `sudo -s`) run:
@@ -21,25 +21,28 @@ ufw enable  # Enable firewall
 
 ``` bash
 # Basic tools
-apt-get install python3 git rsync zstd
+apt install python3 git rsync zstd
 ```
 
 Then follow the appropriate instructions for installing docker, e.g. [for Ubuntu](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
 
-Then clone this repo to somewhere convenient (e.g. ./rw/app)
+Then clone this repo to somewhere convenient, if you haven't already (e.g. ./rw/app).
 
 ```bash
 mkdir ./rw
 git clone https://github.com/RopeWiki/app.git ./rw/app
 ```
+
 ---
 ### Create a Site Config
 
-For each deployment of ropewiki there are number of settings which are defined in a `site_config` file. These are specific to the site (e.g. domain name, directory locations, etc) but importantly do not include secrets (e.g. passwords, keys, etc).
+For each deployment of ropewiki there are a number of settings which are defined in a `site_config` file. These are specific to the site (e.g. domain name, directory locations, etc) but importantly do not include secrets (e.g. passwords, keys, etc).
 
-The name of the file will be used as part of the naming scheme of the containers, e.g. `dev` will become `dev-ropewiki_webserver-1`, and also provided as a parameter to the `deploy_tool.py` command
+The name of the file will be used as part of the naming scheme of the containers, e.g. `dev` will become `dev-ropewiki_webserver-1`, and also provided as a parameter to the `deploy_tool.py` command later on.
 
-A standard location to keep all the external ropewiki data is helpful (logs, images, etc), for instance `./rw/mount`. _We will be the assumed path for the rest of the instructions. e.g.
+Copy or modify an existing config, e.g. [dev.json](site_configs/dev.json) and modify it to suit your needs.
+
+A standard location to keep all the external ropewiki data is helpful (logs, images, etc), for instance `./rw/mount`. _We will be assuming this path for the rest of the instructions. e.g.
 
 ```
 ./rw/app
@@ -48,13 +51,11 @@ A standard location to keep all the external ropewiki data is helpful (logs, ima
 [...]
 ```
 
-Copy or modify an existing config, e.g. [dev.json](site_configs/dev.json) and modify it to suit your needs.
-
 ---
 
 ### Transfer site data
 
-To restore the production site, you will require access to the backups, [documented here](https://github.com/RopeWiki/app/wiki/Backups).
+To restore the production site, you will require access to the backups, [documented here](https://github.com/RopeWiki/app/wiki/Backups), which can be arranged by an existing admin for you.
 
 #### Database restore
 The database can be automatically restored from a compressed `.sql` file.

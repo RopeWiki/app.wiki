@@ -1,26 +1,19 @@
-
-
 ## Site deployment
 
-Execute the steps below to produce a server running RopeWiki. The instructions assume an Ubuntu machine. On Windows, the
-easiest option is probably to install [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and host a virtual Ubuntu
-system. Alternately, all of the steps after the firewall (which can be skipped) should be possible directly in a Windows
-command prompt as long as [Python 3](https://www.python.org/downloads/) is installed and added to
-the `PATH` (`python3 --version` to verify). Ignore all `apt` commands and instead perform the Windows alternative.
+The flowing instructions assume an Ubuntu based server, virtual machine, or WSL instance.
 
-### Protect the system
+### Optional: firewall the system
+As root (e.g. `sudo -s`):
 
-1. Setup firewall from scratch
-    1. Block everything incoming (`sudo ufw default deny incoming`)
-    1. Allow everything outgoing (`sudo ufw default allow outgoing`)
-    1. Allow SSH to host machine (`sudo ufw allow OpenSSH`)
-    1. Allow web server requests (`sudo ufw allow 80/tcp && ufw allow 443/tcp`)
-    1. Allow SSH directly to containers (`sudo ufw allow 22001/tcp && ufw allow 22002/tcp`)
-    1. Optionally, allow debugging: (`sudo ufw allow 8080/tcp`)
-1. Alternately, setup firewall by importing rules
-    1. Copy `/etc/ufw/user.rules`
-    1. Copy `/etc/ufw/user6.rules`
-1. Enable firewall (`sudo ufw enable`)
+```bash
+ufw default deny incoming  # Block everything incoming
+ufw default allow outgoing  # Allow everything outgoing
+ufw allow OpenSSH  # Allow SSH to host machine
+ufw allow 80/tcp && ufw allow 443/tcp  # Allow web server requests
+ufw allow 22001/tcp  # Allow SSH directly to backup containers
+ufw allow 8080/tcp  # Optionally, allow debugging
+ufw enable  # Enable firewall
+```
 
 ### Install necessary tools
 

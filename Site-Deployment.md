@@ -16,7 +16,7 @@ ufw allow 8080/tcp  # Optionally, direct debugging of webserver
 ufw enable  # Enable firewall
 ```
 
-### Prerequisites tools
+### Install Prerequisites Tools
 
 ``` bash
 # Basic tools
@@ -24,24 +24,27 @@ apt-get install python3 git
 ```
 Then follow the appropriate instructions for installing docker, e.g. [for Ubuntu](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
 
-Then clone this repo to somewhere convenient (e.g. ./rw)
+Then clone this repo to somewhere convenient (e.g. ./rw/app)
 
 ```bash
-git clone https://github.com/RopeWiki/app.git ./rw
+mkdir ./rw
+git clone https://github.com/RopeWiki/app.git ./rw/app
 ```
 
-### Define site to be deployed
+### Create a Site Config
 
-For each deployment of ropewiki, there are number of settings which are defined in a `site_config` file. This are specific to the site, but importantly do not include secrets (passwords, keys, etc).
+For each deployment of ropewiki there are number of settings which are defined in a `site_config` file. These are specific to the site (e.g. domain name, directory locations, etc) but importantly do not include secrets (e.g. passwords, keys, etc).
 
+The name of the file will be used as part of the naming scheme of the containers, e.g. `dev` will become `dev-ropewiki_webserver-1`.
 
-1. Ensure that there is a .json file in [site_configs](site_configs) corresponding to the site to be deployed
-1. Create a new .json file, modeled after [dev.json](site_configs/dev.json), if necessary
-    1. Create a folder that will hold persistent mount data (perhaps `/rw/mount`) and define folders relative to that
-       folder
-1. SITE_NAME is the name of the .json file without extension (e.g., example.json implies a SITE_NAME of `example`)
+A standard location to keep all the external ropewiki data is helpful (logs, images, etc), for instanced `./rw/mount`.
+
+Copy an existing config, e.g. [dev.json](site_configs/dev.json) and modify it to suit your needs.
+
 
 ### Transfer site data
+
+To restore the production site, you will require access to the backup `https://github.com/RopeWiki/app/wiki/Backups`.
 
 1. Get latest SQL backup
     1. If transferring from an old server, run `python3 deploy_tool.py <SITE_NAME> get_sql_backup_legacy`

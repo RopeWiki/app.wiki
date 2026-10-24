@@ -1,3 +1,5 @@
+DO NOT EDIT THIS PAGE.  Its content is being migrated into the repo in #199.
+
 There are three parts:
 
  - **Backend infrastructure** - this repo is used as a revision control & backup system for the backend infrastructure, and can be used to redeploy the backend infra to a different server or hostname simply. Also docker images are automatically published to ghcr.io which allow for easy redeployment.

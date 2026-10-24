@@ -1,3 +1,5 @@
+DO NOT EDIT THIS PAGE.  Its content is being migrated into the repo in #198.
+
 The following instructions assume an Ubuntu based OS, running on either a server, virtual machine, or WSL instance.
 
 The starting point is a vanilla Ubuntu environment, and the end goal is a locally running copy of ropewiki.

@@ -1,3 +1,4 @@
+DO NOT EDIT THIS PAGE.  Its content is being migrated into the repo in #201.
 
 ## Site maintenance
 

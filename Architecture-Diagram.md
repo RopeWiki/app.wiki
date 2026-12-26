@@ -1,3 +1,5 @@
+DO NOT EDIT THIS PAGE. Its content is being migrated into the repo in #209.
+
 ### Site architecture
 
 <!-- Note: it would be great to have `click` links be relative rather than absolute, but that isn't possible: https://github.com/orgs/community/discussions/46096 -->
